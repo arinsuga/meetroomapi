@@ -3,23 +3,24 @@
         <tr>
             <th style="width: 3%;"></th>
             <th style="width: 3%;">Status</th>
+            <th style="width: 5%;">R.Meeting</th>
             <th style="width: 3%;">Tanggal</th>
             <th style="width: 3%;">Mulai</th>
             <th style="width: 3%;">Selesai</th>
-            <th style="width: 25%;">Nama Pemesan</th>
-            <th style="width: 50%;">Subject</th>
+            <th style="width: 15%;">Nama Pemesan</th>
+            <th style="width: 60%;">Subject</th>
         </tr>
     </thead>
     <tbody>
 
-        @if (count($dataPostmo) == 0)
+        @if (count($dataWeek) == 0)
             <tr>
                 <td colspan="9" class="text-center">Data Tidak</td>
             </tr>
         @endif
 
-        @foreach ($dataPostmo as $item)
-            <tr onclick="window.location.assign('{{ route('bookpostmo.show', ['bookpostmo' => $item->id]) }}');">
+        @foreach ($dataWeek as $item)
+            <tr>
                 <td></td>
                 <td>
                     @if ($item->orderstatus_id == "4")
@@ -33,6 +34,9 @@
                     @else
                         {{ $item->orderStatus->name }}
                     @endif
+                </td>
+                <td>
+                    <div class="truncate-multiline">{{ $item->room->code  }}</div>
                 </td>
 
                 <td>

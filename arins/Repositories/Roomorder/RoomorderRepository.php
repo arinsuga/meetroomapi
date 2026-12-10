@@ -333,8 +333,8 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
 
     public function byTomorrowOrderByIdAndStartdt($id=null, $take=null)
     {
-        $startdt = Carbon::today();
-        $enddt = $startdt->copy()->addDay();
+        $startdt = Carbon::today()->addDay();
+        $enddt = $startdt->copy();
 
         return $this->byMeetingDateRange($id, $startdt, $enddt, $take);
     }
@@ -350,7 +350,7 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
     protected function byMeetingDateRange($id, $startdt, $enddt, $take=null)
     {
         $query = $this->model::query()
-            ->whereIn('orderstatus_id', [1, 4])
+            ->whereIn('orderstatus_id', [1, 5])
             ->where('meetingdt', '>=', $startdt)
             ->where('meetingdt', '<=', $enddt)
             ->orderBy('startdt')
