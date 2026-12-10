@@ -289,7 +289,7 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
         }
     }
 
-    public function byRoomWeekOrderByIdAndStartdt($id=null, $take=null)
+    public function byRoomWeekOrderByIdAndStartdt($id, $take=null)
     {
         $startdt = Carbon::today();
         $enddt = Carbon::today();
@@ -301,34 +301,6 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
             $enddt = $enddt->addDays($weekDayAdd);
 
         } //end if
-
-        $query = $this->model::query()
-            ->whereIn('orderstatus_id', [1, 4])
-            ->where('meetingdt', '>=', $startdt)
-            ->where('meetingdt', '<=', $enddt)
-            ->orderBy('startdt')
-            ->orderBy('id');
-
-        if ($id !== null) {
-            $query->where('room_id', $id);
-        }
-
-        if ($take !== null) {
-            $query->take($take);
-        }
-
-        $data = $query->get();
-
-        
-
-        return $this->scanDone($data);
-    }
-
-    public function byWeekOrderByIdAndStartdt($id=null, $take=null)
-    {
-        $startdt = Carbon::today();
-        $enddt = Carbon::today();
-        $enddt = $enddt->addDays(6);
 
         if ($take == null) {
 
@@ -351,6 +323,50 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
 
         return $this->scanDone($data);
     }
+
+    public function byTodayOrderByIdAndStartdt($id=null, $take=null)
+    {
+        $startdt = Carbon::today();
+
+        return $this->byMeetingDateRange($id, $startdt, $startdt->copy(), $take);
+    }
+
+    public function byTomorrowOrderByIdAndStartdt($id=null, $take=null)
+    {
+        $startdt = Carbon::today();
+        $enddt = $startdt->copy()->addDay();
+
+        return $this->byMeetingDateRange($id, $startdt, $enddt, $take);
+    }
+
+    public function byWeekOrderByIdAndStartdt($id=null, $take=null)
+    {
+        $startdt = Carbon::today();
+        $enddt = $startdt->copy()->addDays(6);
+
+        return $this->byMeetingDateRange($id, $startdt, $enddt, $take);
+    }
+
+    protected function byMeetingDateRange($id, $startdt, $enddt, $take=null)
+    {
+        $query = $this->model::query()
+            ->whereIn('orderstatus_id', [1, 4])
+            ->where('meetingdt', '>=', $startdt)
+            ->where('meetingdt', '<=', $enddt)
+            ->orderBy('startdt')
+            ->orderBy('id');
+
+        if ($id !== null) {
+            $query->where('room_id', $id);
+        }
+
+        if ($take !== null) {
+            $query->take($take);
+        }
+
+        return $this->scanDone($query->get());
+    }
+
 
     protected function scanDone($scanData)
     {

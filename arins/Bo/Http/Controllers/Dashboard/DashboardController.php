@@ -25,6 +25,7 @@ class DashboardController extends WebController
     protected $validateFields;
     protected $postmo_id, $founder_id, $interior_id, $rbulat_id, $faried_id;
     protected $dataPostmo, $dataFounder, $dataInterior, $dataRbulat, $dataFaried;
+    protected $dataToday, $dataTomorrow, $dataWeek;
 
 
     /**
@@ -87,6 +88,10 @@ class DashboardController extends WebController
         $this->dataInterior = $this->data->byRoomWeekOrderByIdAndStartdt($this->interior_id);
         $this->dataRbulat = $this->data->byRoomWeekOrderByIdAndStartdt($this->rbulat_id);
         $this->dataFaried = $this->data->byRoomWeekOrderByIdAndStartdt($this->faried_id);
+
+        $this->dataToday = $this->data->byTodayOrderByIdAndStartdt();
+        $this->dataTomorrow = $this->data->byTomorrowOrderByIdAndStartdt();
+        $this->dataWeek = $this->data->byWeekOrderByIdAndStartdt();
         
 
         $this->aResponseData = [
@@ -96,6 +101,9 @@ class DashboardController extends WebController
             'dataInterior' => $this->dataInterior,
             'dataRbulat' => $this->dataRbulat,
             'dataFaried' => $this->dataFaried,
+            'dataToday' => $this->dataToday,
+            'dataTomorrow' => $this->dataTomorrow,
+            'dataWeek' => $this->dataWeek,
         ];
         $this->insertDataModelToResponseData();
 

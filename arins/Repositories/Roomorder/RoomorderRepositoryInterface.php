@@ -17,8 +17,10 @@ interface RoomorderRepositoryInterface extends BaseRepositoryInterface
     function byRoomCustom($id, $filter, $take=null);
     function existRoomStartEnd($room_id, $meetingdt, $startdt, $enddt, $id = null);
     function byRoomWeekOrderByIdAndStartdtDesc($id, $take=null);
-    function byRoomWeekOrderByIdAndStartdt($id=null, $take=null);
+    function byRoomWeekOrderByIdAndStartdt($id, $take=null);
     
+    function byTodayOrderByIdAndStartdt($id=null, $take=null);
+    function byTomorrowOrderByIdAndStartdt($id=null, $take=null);
     function byWeekOrderByIdAndStartdt($id=null, $take=null);
 
 }
