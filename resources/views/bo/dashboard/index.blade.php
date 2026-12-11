@@ -20,7 +20,7 @@
                             <h3 class="card-title">Hari Ini</h3>
                         </div>
                     </div>
-                    <div class="card-body" style="overflow-x: scroll !important;">
+                    <div class="card-body">
                         <div class="row">
                             <div class="col-md-12">@include('bo.dashboard.index-items-today')</div>
                         </div>
@@ -32,10 +32,10 @@
                 <div class="card h-100">
                     <div class="card-header border-1 bg-warning">
                         <div class="d-flex justify-content-between">
-                            <h3 class="card-title">Besok</h3>
+                            <h3 class="card-title">Besok / Senin</h3>
                         </div>
                     </div>
-                    <div class="card-body" style="overflow-x: scroll !important;">
+                    <div class="card-body">
                         <div class="row">
                             <div class="col-md-12">@include('bo.dashboard.index-items-tomorrow')</div>
                         </div>
