@@ -16,6 +16,7 @@ Route::group(['middleware'=>'lang'],function ()
 {
     
     Route::get('/', 'Dashboard\DashboardController@index')->name('dashboard');
+    Route::get('/dashboard-html', 'Dashboard\DashboardController@indexHtml')->name('dashboard.html');
 
     //activity dashboard
     Route::resource('dashboard', 'Dashboard\DashboardController');

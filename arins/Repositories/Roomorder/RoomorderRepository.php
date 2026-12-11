@@ -333,8 +333,14 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
 
     public function byTomorrowOrderByIdAndStartdt($id=null, $take=null)
     {
+        $weekDay = date('w');
         $startdt = Carbon::today()->addDay();
-        $enddt = $startdt->copy();
+
+        if ($weekDay == 5) {
+            $enddt = $startdt->copy()->addDays(2);
+        } else {
+            $startdt = $startdt->copy();
+        }
 
         return $this->byMeetingDateRange($id, $startdt, $enddt, $take);
     }
@@ -375,6 +381,15 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
             if ($item->orderstatus_id == 1) {
 
                 $item->orderstatus_id = Orderstatus::statusDone($item->orderstatus_id, $item->enddt, Carbon::now());
+
+                //$weekDay = date('w');
+                $weekDay = Carbon::parse($item->meetingdt)->dayOfWeek;
+                
+                if ($weekDay == 1) {
+                    $item->day_name = Carbon::parse($item->meetingdt)->locale('id')->translatedFormat('l');
+                } else {
+                    $item->day_name ="";
+                }   
                 
             } //end if
 

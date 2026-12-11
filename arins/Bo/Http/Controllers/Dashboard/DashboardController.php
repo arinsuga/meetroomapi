@@ -54,29 +54,8 @@ class DashboardController extends WebController
 
     }
 
-    /**
-     * Method Name: index
-     * 
-     * http method: GET
-     * 
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    protected function prepareIndex()
     {
-        // $startdt = Carbon::today();
-        // $enddt = Carbon::today();
-        // $weekDay = date('w');
-        // $weekDayAdd = (6 - $weekDay)+1;
-        // $enddt = $startdt->addDays($weekDayAdd);
-        // return dd([
-        //     '$startdt' => $startdt,
-        //     '$enddt' => $enddt,
-        //     '$weekDay' => $weekDay,
-        //     '$weekDayAdd' => $weekDayAdd
-        // ]);
-
 
         $this->viewModel = Response::viewModel();
         $this->viewModel->data = null;
@@ -107,6 +86,17 @@ class DashboardController extends WebController
         ];
         $this->insertDataModelToResponseData();
 
+    }
+
+    public function index()
+    {
+        $this->prepareIndex();
+        return response()->json($this->aResponseData);
+    }
+
+    public function indexHtml()
+    {
+        $this->prepareIndex();
         return view($this->sViewRoot.'.index', $this->aResponseData);
     }
 

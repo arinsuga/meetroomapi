@@ -41,6 +41,7 @@
 
                 <td>
                     <div class="text-center">{{ \Arins\Facades\Formater::date($item->meetingdt) }}</div>
+                    <div class="text-center bg-green" style="margin-top: 5px; border-radius: 5px;">{{ $item->day_name }}</div>
                 </td>
                 <td>
                     <div class="text-center">{{ \Arins\Facades\Formater::time($item->startdt) }}</div>
