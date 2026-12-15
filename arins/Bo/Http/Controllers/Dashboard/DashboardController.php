@@ -74,7 +74,6 @@ class DashboardController extends WebController
         
 
         $this->aResponseData = [
-            'viewModel' => $this->viewModel,
             'dataPostmo' => $this->dataPostmo,
             'dataFounder' => $this->dataFounder,
             'dataInterior' => $this->dataInterior,

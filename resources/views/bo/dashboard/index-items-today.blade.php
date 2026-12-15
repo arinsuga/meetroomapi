@@ -1,4 +1,4 @@
-<table id="filter" style="width: 90%;" class="table table-hover-pointer table-head-fixed">
+<table id="filter" style="width: 100%;" class="table table-hover-pointer table-head-fixed">
     <thead>
         <tr>
             <th style="width: 3%;"></th>

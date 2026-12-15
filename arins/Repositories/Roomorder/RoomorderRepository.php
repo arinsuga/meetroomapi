@@ -4,6 +4,7 @@ namespace Arins\Repositories\Roomorder;
 
 use Arins\Repositories\BaseRepository;
 use Arins\Repositories\Roomorder\RoomorderRepositoryInterface;
+use Arins\Models\Orderstatus as OrderstatusModel;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Arins\Facades\Formater;
@@ -339,7 +340,7 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
         if ($weekDay == 5) {
             $enddt = $startdt->copy()->addDays(2);
         } else {
-            $startdt = $startdt->copy();
+            $enddt = $startdt->copy();
         }
 
         return $this->byMeetingDateRange($id, $startdt, $enddt, $take);
@@ -356,7 +357,7 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
     protected function byMeetingDateRange($id, $startdt, $enddt, $take=null)
     {
         $query = $this->model::query()
-            ->whereIn('orderstatus_id', [1, 5])
+            ->with(['room', 'orderstatus', 'dept'])
             ->where('meetingdt', '>=', $startdt)
             ->where('meetingdt', '<=', $enddt)
             ->orderBy('startdt')
@@ -376,11 +377,27 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
 
     protected function scanDone($scanData)
     {
+        $doneOrderstatus = null;
+
         foreach ($scanData as $item) {
             
+           // format meetingdt, startdt, enddt
+            $item->fmtMeetingdt = Formater::date($item->meetingdt);
+            $item->fmtStartdt = Formater::time($item->startdt);
+            $item->fmtEnddt = Formater::time($item->enddt);
+
+           // check if orderstatus_id is Open (1)
             if ($item->orderstatus_id == 1) {
 
                 $item->orderstatus_id = Orderstatus::statusDone($item->orderstatus_id, $item->enddt, Carbon::now());
+
+                if ($item->orderstatus_id == 5) {
+                    if ($doneOrderstatus === null) {
+                        $doneOrderstatus = OrderstatusModel::findOrFail(5);
+                    }
+
+                    $item->setRelation('orderstatus', $doneOrderstatus);
+                }
 
                 //$weekDay = date('w');
                 $weekDay = Carbon::parse($item->meetingdt)->dayOfWeek;
