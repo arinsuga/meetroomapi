@@ -377,7 +377,7 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
 
     protected function scanDone($scanData)
     {
-        $doneOrderstatus = null;
+        $orderstatusById = [];
 
         foreach ($scanData as $item) {
             
@@ -389,14 +389,16 @@ class RoomorderRepository extends BaseRepository implements RoomorderRepositoryI
            // check if orderstatus_id is Open (1)
             if ($item->orderstatus_id == 1) {
 
-                $item->orderstatus_id = Orderstatus::statusDone($item->orderstatus_id, $item->enddt, Carbon::now());
+                // $item->orderstatus_id = Orderstatus::statusDone($item->orderstatus_id, $item->enddt, Carbon::now());
+                $item->orderstatus_id = Orderstatus::statusUpdate($item->orderstatus_id, $item->startdt, $item->enddt, Carbon::now());
 
-                if ($item->orderstatus_id == 5) {
-                    if ($doneOrderstatus === null) {
-                        $doneOrderstatus = OrderstatusModel::findOrFail(5);
+                if (in_array($item->orderstatus_id, [5, 6])) {
+                    $statusId = $item->orderstatus_id;
+                    if (!isset($orderstatusById[$statusId])) {
+                        $orderstatusById[$statusId] = OrderstatusModel::findOrFail($statusId);
                     }
 
-                    $item->setRelation('orderstatus', $doneOrderstatus);
+                    $item->setRelation('orderstatus', $orderstatusById[$statusId]);
                 }
 
                 //$weekDay = date('w');

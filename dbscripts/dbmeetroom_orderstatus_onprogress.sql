@@ -1,0 +1,1 @@
+INSERT INTO `orderstatus` (`id`, `name`, `description`, `image`, `numsort`, `status`, `created_at`, `updated_at`) VALUES (NULL, 'On Progress', 'On Progress', NULL, '60', '1', '2026-12-18 10:43:35', '2026-12-18 10:43:35');

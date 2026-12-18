@@ -24,7 +24,7 @@ return [
     */
 
     'company' => [
-        'version' => '1.0',
+        'version' => '1.2.0',
         'name' => 'Meetroom',
         'website' => 'https://arinsuga.com/',
         'address' => [

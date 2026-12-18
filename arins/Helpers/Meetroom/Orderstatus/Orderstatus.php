@@ -41,5 +41,23 @@ class Orderstatus implements OrderstatusInterface
         } //end if
     } //end method
 
+    public function statusUpdate($orderStatus, $startdt, $enddt, $currdt)
+    {
+        if ($orderStatus == 1) {
+            
+             if ($enddt < $currdt) {
+                return 5;   
+            } else if ( ($currdt >= $startdt) && ($currdt <= $enddt) ) {
+                return 6;   
+            } else {
+                return $orderStatus;
+            } //end if
+
+        } else {
+
+            return $orderStatus;
+
+        } //end if
+    } //end method
 
 }

@@ -74,6 +74,11 @@ class DashboardController extends WebController
         
 
         $this->aResponseData = [
+            'APIInfo' => [
+                'version' => '1.2.0',
+                'name' => 'Meetroom',
+                'copyright' => '2023',
+            ],
             'dataPostmo' => $this->dataPostmo,
             'dataFounder' => $this->dataFounder,
             'dataInterior' => $this->dataInterior,
